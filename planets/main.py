@@ -1,3 +1,5 @@
+"""Консольное меню для ввода и просмотра планет."""
+
 from datetime import datetime
 from models import Planet
 from models import Planet, Moon, Crater
@@ -10,11 +12,13 @@ from processing import (
 
 
 def show_menu():
+    """Выводит команды добавления планеты, просмотра списка и выхода."""
     print("1. Добавить планету")
     print("2. Вывести список планет")
     print("3 - Закрыть")
 
 def input_planet():
+    """Запрашивает название, дату открытия, радиус и координаты. Возвращает объект Planet. Если радиус или координаты нельзя преобразовать в число, вызывает ValueError."""
     name = input("Название планеты: ").strip()
     date = input("Дата открытия: ").strip()
     radius = float(input("Радиус: "))
@@ -23,6 +27,7 @@ def input_planet():
     return Planet(name, date, radius, x, y)
 
 def print_planets(planets):
+    """Печатает количество планет и нумерованный список или сообщение о пустом списке."""
     if not planets:
         print("Список планет пуст.")
         return
@@ -35,6 +40,7 @@ def print_planets(planets):
 
 
 def main():
+    """Обрабатывает команды меню до выбора пункта 3."""
 
 
     while True:
